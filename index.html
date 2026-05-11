@@ -17,11 +17,13 @@
             src: local('Panton'), local('Panton-Regular'), local('Panton Regular');
             font-weight: 400;
         }
+
         @font-face {
             font-family: 'Panton';
             src: local('Panton Bold'), local('Panton-Bold');
             font-weight: 700;
         }
+
         @font-face {
             font-family: 'Panton';
             src: local('Panton Black'), local('Panton-Black');
@@ -135,6 +137,51 @@
             transform: translateX(-100%);
             z-index: 10;
         }
+
+        /* ===== ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+        html.bvi-active {
+            font-size: 20px !important;
+            /* Увеличиваем базовый размер шрифта (rem) на 25% */
+        }
+
+        html.bvi-active body {
+            background: #ffffff !important;
+        }
+
+        html.bvi-active * {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color: #000000 !important;
+            border-color: #000000 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            backdrop-filter: none !important;
+            opacity: 1 !important;
+        }
+
+        /* Скрываем пустые абсолютные элементы, чтобы они не перекрывали контент белым фоном */
+        html.bvi-active .absolute:empty {
+            display: none !important;
+        }
+
+        html.bvi-active .mesh-orb {
+            display: none !important;
+        }
+
+        html.bvi-active img {
+            filter: grayscale(100%) !important;
+            display: block !important;
+        }
+
+        html.bvi-active a {
+            text-decoration: underline !important;
+            font-weight: 800 !important;
+        }
+
+        html.bvi-active .text-transparent {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+        }
     </style>
 </head>
 
@@ -165,10 +212,10 @@
                 </nav>
 
                 <div class="flex-shrink-0">
-                    <button
-                        class="flex items-center text-gray-700 hover:text-[#222494] transition-colors font-semibold bg-gray-50 hover:bg-[#222494]/10 px-4 py-2 rounded-lg border border-gray-200">
+                    <button id="bvi-toggle"
+                        class="flex items-center text-gray-700 hover:text-[#222494] transition-colors font-semibold bg-gray-50 hover:bg-[#222494]/10 px-4 py-2 rounded-lg border border-gray-200 cursor-pointer">
                         <i class="fa-solid fa-eye text-xl mr-2 text-[#222494]"></i>
-                        <span class="text-sm">ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ</span>
+                        <span id="bvi-text" class="text-sm">ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ</span>
                     </button>
                 </div>
 
@@ -225,9 +272,9 @@
                     <div class="w-full md:w-1/2 flex justify-center md:justify-start">
                         <!-- Место под фото 2 -->
                         <div
-                            class="w-64 h-64 lg:w-[430px] lg:h-[430px] bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 flex flex-col items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-                            <i class="fa-solid fa-laptop-code text-8xl text-white/60 mb-4"></i>
-                            <p class="text-white/50 text-sm font-bold uppercase tracking-wider">Место для фото</p>
+                            class="w-64 h-64 lg:w-[430px] lg:h-[430px] bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden flex items-center justify-center relative">
+                            <img src="modern_education.png" alt="Современное образование"
+                                class="w-full h-full object-cover">
                         </div>
                     </div>
                     <div class="w-full md:w-1/2 text-center md:text-left pt-10 md:pt-0 slide-text">
@@ -252,9 +299,8 @@
                     <div class="w-full md:w-1/2 flex justify-center md:justify-start">
                         <!-- Место под фото 3 -->
                         <div
-                            class="w-64 h-64 lg:w-[430px] lg:h-[430px] bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 flex flex-col items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-                            <i class="fa-solid fa-handshake text-8xl text-white/60 mb-4"></i>
-                            <p class="text-white/50 text-sm font-bold uppercase tracking-wider">Место для фото</p>
+                            class="w-64 h-64 lg:w-[430px] lg:h-[430px] bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden flex items-center justify-center relative">
+                            <img src="career_success.png" alt="Карьера и практика" class="w-full h-full object-cover">
                         </div>
                     </div>
                     <div class="w-full md:w-1/2 text-center md:text-left pt-10 md:pt-0 slide-text">
@@ -388,10 +434,11 @@
                             оборудованных классах с использованием самых актуальных IT-технологий и программного
                             обеспечения.</p>
 
-                        <!-- Мини-место под фото (можно убрать если не нужно) -->
+                        <!-- Мини-место под фото -->
                         <div
-                            class="mt-6 h-32 w-full bg-gray-200 rounded-xl flex items-center justify-center text-gray-400 relative z-10 overflow-hidden group-hover:bg-gray-300 transition-colors">
-                            <i class="fa-regular fa-image text-2xl"></i>
+                            class="mt-6 h-32 w-full rounded-xl flex items-center justify-center relative z-10 overflow-hidden shadow-inner">
+                            <img src="it_classroom.png" alt="Современная база"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                         </div>
                     </div>
 
@@ -414,8 +461,9 @@
                         </p>
 
                         <div
-                            class="mt-6 h-32 w-full bg-white/10 rounded-xl flex items-center justify-center text-white/50 relative z-10 overflow-hidden group-hover:bg-white/20 transition-colors">
-                            <i class="fa-regular fa-image text-2xl"></i>
+                            class="mt-6 h-32 w-full rounded-xl flex items-center justify-center relative z-10 overflow-hidden shadow-inner">
+                            <img src="corporate_practice.png" alt="Трудоустройство"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
                         </div>
                     </div>
 
@@ -580,6 +628,25 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // ===== ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ =====
+            const bviBtn = document.getElementById('bvi-toggle');
+            const bviText = document.getElementById('bvi-text');
+            const htmlEl = document.documentElement;
+
+            if (localStorage.getItem('bvi-mode') === 'true') {
+                htmlEl.classList.add('bvi-active');
+                bviText.textContent = 'ОБЫЧНАЯ ВЕРСИЯ';
+            }
+
+            if (bviBtn) {
+                bviBtn.addEventListener('click', () => {
+                    htmlEl.classList.toggle('bvi-active');
+                    const isActive = htmlEl.classList.contains('bvi-active');
+                    localStorage.setItem('bvi-mode', isActive);
+                    bviText.textContent = isActive ? 'ОБЫЧНАЯ ВЕРСИЯ' : 'ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ';
+                });
+            }
+
             const hero = document.getElementById('hero');
 
             // ===== КАРУСЕЛЬ =====
@@ -595,11 +662,11 @@
             // 3 четкие позиции (пресета) для 4 шаров фона на каждый слад
             const bgLayouts = [
                 // Для слайда 1 (базовый)
-                [ "translate(0%, 0%) scale(1)", "translate(0%, 0%) scale(1)", "translate(0%, 0%) scale(1)", "translate(0%, 0%) scale(1)" ],
+                ["translate(0%, 0%) scale(1)", "translate(0%, 0%) scale(1)", "translate(0%, 0%) scale(1)", "translate(0%, 0%) scale(1)"],
                 // Для слайда 2
-                [ "translate(25%, 25%) scale(1.15)", "translate(-20%, -15%) scale(0.9)", "translate(-15%, 25%) scale(1.2)", "translate(25%, -20%) scale(1.1)" ],
+                ["translate(25%, 25%) scale(1.15)", "translate(-20%, -15%) scale(0.9)", "translate(-15%, 25%) scale(1.2)", "translate(25%, -20%) scale(1.1)"],
                 // Для слайда 3 (Светлый: розовый и оранжевый стягиваются к центру и сильно увеличиваются)
-                [ "translate(10%, 15%) scale(1.1)", "translate(-10%, -15%) scale(1.1)", "translate(-35%, 35%) scale(1.7)", "translate(35%, -35%) scale(1.9)" ]
+                ["translate(10%, 15%) scale(1.1)", "translate(-10%, -15%) scale(1.1)", "translate(-35%, 35%) scale(1.7)", "translate(35%, -35%) scale(1.9)"]
             ];
 
             // Физически отключаем/включаем кнопки — надёжнее флага
